@@ -1,0 +1,51 @@
+erDiagram
+    termination {
+        bigint id PK
+        bigint staff_id FK
+        bigint contract_id FK
+        bigint project_id FK
+        date termination_date
+        bigint legal_termination_cause_id FK
+        boolean definitive_termination
+        bigint non_rehire_reason_id FK
+        varchar notes
+        bigint status_id FK
+        varchar rex_termination_number UK
+        varchar annulment_reason
+        date contract_end_date_before_termination
+        bigint version
+    }
+    legal_termination_cause {
+        bigint id PK
+        varchar name UK
+        varchar code UK
+        boolean active
+    }
+    non_rehire_reason {
+        bigint id PK
+        varchar name UK
+        varchar code UK
+        varchar description
+        boolean active
+    }
+    contract {
+        bigint id PK
+    }
+    staff {
+        bigint id PK
+    }
+    project {
+        bigint id PK
+    }
+    platform_status {
+        bigint id PK
+        varchar code UK
+        varchar sub_module
+    }
+
+    contract ||--o{ termination : "finiquita"
+    staff ||--o{ termination : "colaborador"
+    project ||--o{ termination : "centro de costo"
+    legal_termination_cause ||--o{ termination : "causal legal"
+    non_rehire_reason |o--o{ termination : "no recontratar (opcional)"
+    platform_status ||--o{ termination : status
